@@ -1,0 +1,64 @@
+name: Check static website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-local-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check HTML files and local assets
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+          import sys
+
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.references = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ("href", "src"):
+                      value = attrs.get(key)
+                      if value:
+                          self.references.append(value)
+
+          root = Path(".")
+          errors = []
+          pages = sorted(root.glob("*.html"))
+          if not (root / "index.html").is_file():
+              errors.append("Missing index.html homepage")
+
+          for page in pages:
+              parser = PageParser()
+              try:
+                  parser.feed(page.read_text(encoding="utf-8"))
+                  parser.close()
+              except Exception as exc:
+                  errors.append(f"{page}: HTML parser error: {exc}")
+                  continue
+
+              for raw in parser.references:
+                  raw = raw.strip()
+                  if not raw or raw.startswith(("#", "//")):
+                      continue
+                  parsed = urlsplit(raw)
+                  if parsed.scheme or not parsed.path:
+                      continue
+                  target = (page.parent / unquote(parsed.path)).resolve()
+                  if not target.is_file():
+                      errors.append(f"{page}: missing local file {raw}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Checked {len(pages)} HTML pages: all local links and assets exist.")
+          PY
