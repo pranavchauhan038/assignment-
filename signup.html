@@ -1,98 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        *{
-            padding: 0;
-            margin: 0;
-            box-sizing: border-box;
-        }
-        body{
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(90deg,skyblue,purple); 
-        }
-        form{
-            height: 80%;
-            width: 40%;
-            border-radius: 10px;
-            border: 1px solid black;
-            background-color: white;
-        }
-        .basic{
-            height: 30%;
-            width: 90%;
-        }
-        .basic , .email , .password , .button{
-            width: 90%;
-            /* border: 1px solid black; */
-            margin: auto;
-        }
-        .email , .password , .button , h1{
-            height: 15%;
-        }
-        h1{
-            margin-top: 3%;
-        }
-        input{
-            margin-top: 2.5%;
-        }
-        .button{
-            text-align: center;
-        }
-        button{
-            height: 50%;
-            width: 100%;
-            background: linear-gradient(90deg,skyblue,purple);
-            color: white;
-            border: none;
-            border-radius: 10px;
-        }
-        a{
-            text-decoration: none;
-            color: black;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:Arial,sans-serif;background:linear-gradient(120deg,#80d4ed,#8d5bd2)}
+form{width:min(620px,100%);padding:30px;background:#fff;border-radius:16px;box-shadow:0 12px 36px #17255430}
+h1{text-align:center;margin:0 0 24px;color:#25213a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;margin-bottom:6px;font-weight:600;color:#333}input{width:100%;padding:11px;border:1px solid #bbc5d3;border-radius:8px;font:inherit}
+.field{margin-bottom:14px}.terms{display:flex;align-items:center;gap:9px;margin:12px 0}.terms input{width:auto}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#6743b8;color:#fff;font-size:1rem;cursor:pointer}
+.note{text-align:center;color:#5b6472;line-height:1.5}a{color:#5132a1}
+@media(max-width:520px){.grid{grid-template-columns:1fr}form{padding:22px}}
+</style>
 </head>
 <body>
-    <form action="">
-        <h1 align="center">Sign Up</h1>
-        <div class="basic">
-            <label for="">First Name:</label>&nbsp; &nbsp; &nbsp; &nbsp; 
-            <input type="text" name="" id="" ><br>
-            <label for="">Last Name:  </label>&nbsp; &nbsp; &nbsp; &nbsp;
-            <input type="text" name="" id=""><br>
-            <label for="">Gender:</label>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;
-            <input type="radio" name="Gender" >Male
-            <input type="radio" name="Gender">Female<br>
-            <label for="">Date of Birth:</label>&nbsp; &nbsp; &nbsp; 
-            <input type="date" name="" id=""><br>
-            <label for="">MObile No.:</label>&nbsp; &nbsp; &nbsp; &nbsp; 
-            <input type="tel" name="" id=""><br>
-        </div>
-        <div class="email">
-            <label for="">Email:</label>  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            <input type="email" name="" id=""><br>
-            <label for="">Confirm Email:</label>&nbsp; &nbsp;
-            <input type="email" name="" id=""><br>
-        </div>
-        <div class="password">
-            <label for="">Password:</label> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;
-            <input type="password" name="" id=""><br>
-            <lable for="">Confirm Password</lable>
-            <input type="password" name="" id="">
-        </div>
-        <div class="button">
-            <input type="checkbox" name="" id="">
-            Terms and Conditions<br>
-            <button>SignUp</button>
-            <p>Already a Member? <a href="login.html">Log In</a></p>
-        </div>
-    </form>
+<form id="signup-form">
+<h1>Create Account</h1>
+<div class="grid">
+<div class="field"><label for="first-name">First name</label><input id="first-name" name="firstName" autocomplete="given-name" required></div>
+<div class="field"><label for="last-name">Last name</label><input id="last-name" name="lastName" autocomplete="family-name" required></div>
+<div class="field"><label for="gender">Gender</label><select id="gender" name="gender" style="width:100%;padding:11px;border:1px solid #bbc5d3;border-radius:8px"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date"></div>
+<div class="field"><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" pattern="[0-9+() -]{7,20}" required></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="confirm-email">Confirm email</label><input id="confirm-email" name="confirmEmail" type="email" required></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
+<div class="field"><label for="confirm-password">Confirm password</label><input id="confirm-password" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+</div>
+<label class="terms"><input id="terms" type="checkbox" required> I agree to the terms and conditions</label>
+<button type="submit">Sign Up</button>
+<p id="message" class="note" role="status">Front-end demo only — no account data is sent or stored.</p>
+<p class="note">Already a member? <a href="login.html">Log in</a> · <a href="index.html">Home</a></p>
+</form>
+<script>
+document.getElementById("signup-form").addEventListener("submit",function(event){
+ event.preventDefault();
+ const email=document.getElementById("email").value.trim();
+ const confirmEmail=document.getElementById("confirm-email").value.trim();
+ const password=document.getElementById("password").value;
+ const confirmPassword=document.getElementById("confirm-password").value;
+ const message=document.getElementById("message");
+ if(email!==confirmEmail){message.textContent="Email addresses do not match.";return;}
+ if(password!==confirmPassword){message.textContent="Passwords do not match.";return;}
+ message.textContent="All fields are valid. This demo has no server, so no account was created.";
+});
+</script>
 </body>
 </html>
